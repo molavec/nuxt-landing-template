@@ -1,6 +1,6 @@
 # Nuxt Static Landing Template
 
-Plantilla starter para crear una o múltiples **Landing Pages estáticas** con **Nuxt 4 + Tailwind CSS + Alpine.js**, exportadas mediante [`nuxt-landing-exporter`](../nuxt-landing-exporter) en bloques HTML/CSS/JS completamente aislados y listos para pegar en **WordPress, Elementor, HubSpot, Webflow o cualquier plataforma que acepte HTML**.
+Plantilla starter para crear una o múltiples **Landing Pages estáticas** con **Nuxt 4 + Tailwind CSS + Alpine.js**, exportadas mediante [`nuxt-landing-exporter`](https://github.com/molavec/nuxt-landing-exporter) en bloques HTML/CSS/JS completamente aislados y listos para pegar en **WordPress, Elementor, HubSpot, Webflow o cualquier plataforma que acepte HTML**.
 
 ## Inicio rápido
 
@@ -63,14 +63,10 @@ Si necesitas lógica reutilizable o componentes `Alpine.data(...)`:
 
 El plugin `app/plugins/landing-scripts.client.ts` los carga automáticamente en `nuxt dev`, y `nuxt-landing-export` los compila con `esbuild` en `script.js` y `all.html`.
 
-## Cómo conectar `nuxt-landing-exporter` en producción
+## Actualizar el exportador
 
-Actualmente `package.json` apunta a la carpeta hermana `"file:../nuxt-landing-exporter"` para desarrollo local. Una vez que publiques `nuxt-landing-exporter` en GitHub o npm, reemplaza esa línea por:
+`package.json` apunta directamente a `github:molavec/nuxt-landing-exporter`. Cuando haya mejoras en el motor de exportación, puedes actualizarlo en cualquier proyecto con:
 
-```json
-"devDependencies": {
-  "nuxt-landing-exporter": "github:molavec/nuxt-landing-exporter"
-}
+```bash
+pnpm update nuxt-landing-exporter
 ```
-
-Así podrás actualizar el motor de exportación en todos tus proyectos con un simple `pnpm update nuxt-landing-exporter`.

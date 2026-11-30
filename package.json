@@ -17,6 +17,6 @@
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "~6.14.0",
-    "nuxt-landing-exporter": "file:../nuxt-landing-exporter"
+    "nuxt-landing-exporter": "github:molavec/nuxt-landing-exporter"
   }
 }

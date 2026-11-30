@@ -22,8 +22,8 @@ importers:
         specifier: ~6.14.0
         version: 6.14.0(magicast@0.5.5)(supports-color@10.2.2)
       nuxt-landing-exporter:
-        specifier: file:../nuxt-landing-exporter
-        version: file:../nuxt-landing-exporter
+        specifier: github:molavec/nuxt-landing-exporter
+        version: https://codeload.github.com/molavec/nuxt-landing-exporter/tar.gz/5730ded71a46fca3b0decb6e023b8b95f1db44f1
 
 packages:
 
@@ -2700,8 +2700,9 @@ packages:
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
-  nuxt-landing-exporter@file:../nuxt-landing-exporter:
-    resolution: {directory: ../nuxt-landing-exporter, type: directory}
+  nuxt-landing-exporter@https://codeload.github.com/molavec/nuxt-landing-exporter/tar.gz/5730ded71a46fca3b0decb6e023b8b95f1db44f1:
+    resolution: {gitHosted: true, integrity: sha512-j3KktsNDGxxzwJjZBOYLYIAm5IiHvPeIYChRstgtS4IUCCiARMyvLvquaRDBI/0p8NOPBHAJenxPfswXsKsE1Q==, tarball: https://codeload.github.com/molavec/nuxt-landing-exporter/tar.gz/5730ded71a46fca3b0decb6e023b8b95f1db44f1}
+    version: 1.0.0
     engines: {node: '>=18.18.0'}
     hasBin: true
 
@@ -6683,7 +6684,7 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nuxt-landing-exporter@file:../nuxt-landing-exporter:
+  nuxt-landing-exporter@https://codeload.github.com/molavec/nuxt-landing-exporter/tar.gz/5730ded71a46fca3b0decb6e023b8b95f1db44f1:
     dependencies:
       esbuild: 0.25.12
       html-minifier-terser: 7.2.0
