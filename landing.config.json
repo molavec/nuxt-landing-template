@@ -1,0 +1,45 @@
+{
+  "scopeId": "lp-root",
+  "scopePerRoute": false,
+  "classPrefix": "lp-",
+  "outDir": "compiled",
+  "inputDir": ".output/public",
+  "clean": true,
+  "alpine": {
+    "mode": "auto",
+    "cdnUrl": "https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js",
+    "plugins": [],
+    "dynamicFallback": false
+  },
+  "fonts": {
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "strategy": "import"
+  },
+  "assets": {
+    "baseUrl": "",
+    "warnRelative": true
+  },
+  "scripts": {
+    "dir": "app/landing-scripts",
+    "cmsSafe": true
+  },
+  "features": {
+    "paramForwarder": false
+  },
+  "routes": {
+    "include": [],
+    "exclude": []
+  },
+  "theme": {
+    "colors": {
+      "primary": "#2563EB",
+      "secondary": "#0F172A",
+      "accent": "#0EA5E9",
+      "content": "#334155"
+    },
+    "fonts": {
+      "heading": ["Inter", "sans-serif"],
+      "body": ["Inter", "sans-serif"]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Nuxt build outputs
+.nuxt/
+.output/
+dist/
+
+# Exported static landings
+compiled/
+
+# System & logs
+.DS_Store
+*.log
