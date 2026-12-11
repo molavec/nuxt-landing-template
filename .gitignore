@@ -4,7 +4,7 @@ node_modules/
 # Nuxt build outputs
 .nuxt/
 .output/
-dist/
+dist
 
 # Exported static landings
 compiled/

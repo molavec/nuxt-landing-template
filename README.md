@@ -1,63 +1,63 @@
 # Nuxt Static Landing Template
 
-Plantilla starter para crear una o múltiples **Landing Pages estáticas**, desarrollada con **Nuxt 4 / Vue 3**, **Tailwind CSS** y **Alpine.js**.
+Starter template for building one or more **static landing pages** with **Nuxt 4 / Vue 3**, **Tailwind CSS** and **Alpine.js**.
 
-El proyecto utiliza [`nuxt-landing-exporter`](https://github.com/molavec/nuxt-landing-exporter) para compilar y exportar cada landing en archivos estáticos (`HTML`, `CSS` y `JS`) aislados y optimizados para incrustarse directamente en **WordPress, Elementor, HubSpot, Webflow o cualquier plataforma que acepte HTML**, sin depender de un servidor Node.js.
+The project uses [`nuxt-landing-exporter`](https://github.com/molavec/nuxt-landing-exporter) to compile and export each landing into isolated, optimized static files (`HTML`, `CSS` and `JS`) that can be embedded directly into **WordPress, Elementor, HubSpot, Webflow or any platform that accepts HTML**, with no Node.js server required.
 
 ---
 
-## Requisitos Previos
+## Prerequisites
 
 - **Node.js** >= 18.x
-- **pnpm** (recomendado), `npm` o `yarn`
+- **pnpm** (recommended), `npm` or `yarn`
 
 ---
 
-## Instalación y Desarrollo
+## Installation and Development
 
-1. Instalar dependencias:
+1. Install dependencies:
    ```bash
    pnpm install
    ```
 
-2. Personalizar `landing.config.json` (especialmente `scopeId` y `classPrefix` únicos para tu proyecto, además de `theme` y `fonts`).
+2. Customize `landing.config.json` (especially a unique `scopeId` and `classPrefix` for your project, plus `theme` and `fonts`).
 
-3. Iniciar el servidor de desarrollo (disponible en `http://localhost:3000`):
+3. Start the development server (available at `http://localhost:3000`):
    ```bash
    pnpm dev
    ```
 
 ---
 
-## Cómo Obtener las Landings Compiladas
+## Building the Compiled Landings
 
-Para generar la versión estática de Nuxt y exportar los archivos compilados de todas las landings, ejecuta:
+To generate the static Nuxt build and export the compiled files for every landing, run:
 
 ```bash
 pnpm generate
 ```
 
-Este comando ejecuta `nuxt generate && nuxt-landing-export` y deja los archivos generados en la carpeta `compiled/`.
+This command runs `nuxt generate && nuxt-landing-export` and writes the output to the `compiled/` folder.
 
-También puedes exportar solo rutas específicas sin regenerar todo Nuxt:
+You can also export only specific routes without regenerating the whole Nuxt site:
 
 ```bash
 pnpm export index
 pnpm export index promo
 ```
 
-### Estructura de salida (`compiled/`)
+### Output structure (`compiled/`)
 
-Cada página definida en `app/pages/` genera su propia carpeta dentro de `compiled/`:
+Each page defined in `app/pages/` gets its own folder inside `compiled/`:
 
 ```text
 compiled/
 ├── index/
-│   ├── index.html          # Fragmento HTML embebible
-│   ├── main.css            # CSS aislado (Preflight + Tailwind + <style>)
-│   ├── script.js           # JS compilado de global.js + pages/index.js
-│   ├── all.html            # Todo-en-uno (<style> + HTML + <script>)
-│   ├── preview.html        # Página HTML5 completa para abrir directo en navegador
+│   ├── index.html          # Embeddable HTML fragment
+│   ├── main.css            # Isolated CSS (Preflight + Tailwind + <style>)
+│   ├── script.js           # JS compiled from global.js + pages/index.js
+│   ├── all.html            # All-in-one (<style> + HTML + <script>)
+│   ├── preview.html        # Full HTML5 page to open directly in a browser
 │   └── minified/
 │       ├── index.min.html
 │       ├── main.min.css
@@ -67,38 +67,49 @@ compiled/
     └── ...
 ```
 
----
+### Which file should I use? `preview.html` vs `all.min.html`
 
-## Uso en WordPress (Gutenberg o Elementor)
+| File | Purpose | Includes `<head>` / `<meta name="viewport">` |
+| :--- | :--- | :--- |
+| `preview.html` | **Reviews and previews** (open in a browser, share a review link, upload to R2/CDN). | ✅ Yes: full HTML5 document. |
+| `minified/all.min.html` | **Production**: paste into a WordPress/Elementor *Custom HTML* block. | ❌ No: it's a fragment; the CMS theme provides the `<head>`. |
 
-Una vez generados los archivos compilados (privilegiando siempre las **versiones minificadas**), puedes incrustar la landing utilizando un bloque/widget de **HTML Personalizado (Custom HTML)** tanto en **Gutenberg** como en **Elementor**:
-
-1. **Agregar el bloque**:
-   - **Gutenberg**: añade un bloque **HTML personalizado** (*Custom HTML*).
-   - **Elementor**: arrastra el widget **HTML** (*Custom HTML*) a la sección correspondiente.
-2. **Incrustar el contenido**:
-   - **Opción rápida**: pega el contenido de `all.min.html`, que ya incluye CSS, HTML y JS.
-   - **Por separado**:
-     - **CSS**: pega el contenido del archivo CSS generado dentro de una etiqueta `<style>...</style>` al inicio del bloque (o agrégalo en *Personalizador de WordPress > CSS Adicional* / *CSS personalizado* de Elementor).
-     - **HTML**: pega el contenido del archivo HTML generado.
-     - **JS**: pega el contenido del archivo JS generado dentro de una etiqueta `<script>...</script>` al final del bloque.
+> **⚠️ Important:** don't share `all.min.html` as a preview link. When opened directly on a phone it has no `<meta name="viewport">`, so the browser renders it at desktop width (~980px) and scales it down: **all text looks tiny** and the `sm:`/`md:` breakpoints kick in on the phone. This is not a Tailwind sizing issue: inside WordPress it looks fine because the theme already provides the viewport.
+>
+> For reviews, always upload `preview.html` (for example, next to `all.min.html` in the same R2 folder).
 
 ---
 
-## JavaScript Personalizado por Convención
+## Using it in WordPress (Gutenberg or Elementor)
 
-Si necesitas lógica reutilizable o componentes `Alpine.data(...)`:
+Once the compiled files are generated (always prefer the **minified versions**), you can embed the landing with a **Custom HTML** block/widget in both **Gutenberg** and **Elementor**:
 
-- `app/landing-scripts/global.js` → se carga en todas las landings.
-- `app/landing-scripts/pages/<ruta>.js` → se carga únicamente en esa ruta (ej. `app/landing-scripts/pages/index.js`).
-
-El plugin `app/plugins/landing-scripts.client.ts` los carga automáticamente en `nuxt dev`, y `nuxt-landing-export` los compila con `esbuild` en `script.js` y `all.html`.
+1. **Add the block**:
+   - **Gutenberg**: add a **Custom HTML** block.
+   - **Elementor**: drag the **HTML** (*Custom HTML*) widget into the desired section.
+2. **Embed the content**:
+   - **Quick option**: paste the contents of `all.min.html`, which already includes CSS, HTML and JS.
+   - **Separately**:
+     - **CSS**: paste the generated CSS inside a `<style>...</style>` tag at the top of the block (or add it under *WordPress Customizer > Additional CSS* / Elementor *Custom CSS*).
+     - **HTML**: paste the generated HTML.
+     - **JS**: paste the generated JS inside a `<script>...</script>` tag at the end of the block.
 
 ---
 
-## Actualizar el Exportador
+## Custom JavaScript by Convention
 
-`package.json` apunta directamente a `github:molavec/nuxt-landing-exporter`. Para obtener las últimas mejoras del motor de exportación:
+If you need reusable logic or `Alpine.data(...)` components:
+
+- `app/landing-scripts/global.js` → loaded on every landing.
+- `app/landing-scripts/pages/<route>.js` → loaded only on that route (e.g. `app/landing-scripts/pages/index.js`).
+
+The `app/plugins/landing-scripts.client.ts` plugin loads them automatically during `nuxt dev`, and `nuxt-landing-export` compiles them with `esbuild` into `script.js` and `all.html`.
+
+---
+
+## Updating the Exporter
+
+`package.json` points directly to `github:molavec/nuxt-landing-exporter`. To get the latest export engine improvements:
 
 ```bash
 pnpm update nuxt-landing-exporter
