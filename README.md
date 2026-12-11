@@ -15,14 +15,21 @@ The project uses [`nuxt-landing-exporter`](https://github.com/molavec/nuxt-landi
 
 ## Installation and Development
 
-1. Install dependencies:
+1. **Clone the template:** Use Nuxt's native tool Giget to scaffold your project. Run the following command in your terminal:
    ```bash
+   npx nuxi init -t github:molavec/nuxt-landing-template my-landing-page
+   ```
+   - Replace `my-landing-page` with the name of your project.
+
+2. Navigate into your new folder and install dependencies:
+   ```bash
+   cd my-landing-page
    pnpm install
    ```
 
-2. Customize `landing.config.json` (especially a unique `scopeId` and `classPrefix` for your project, plus `theme` and `fonts`).
+3. Customize `landing.config.json` (especially a unique `scopeId` and `classPrefix` for your project, plus `theme` and `fonts`).
 
-3. Start the development server (available at `http://localhost:3000`):
+4. Start the development server (available at `http://localhost:3000`):
    ```bash
    pnpm dev
    ```
